@@ -408,9 +408,3 @@ All pieces use a 2m grid system with subtle beveled edges for The Witness-style 
 
 - **Variables:** camelCase — `myVarName`
 - **Functions/Methods:** snake_case — `my_func_name`
-
-### AI Assistance Rules
-
-- Do not supply full code solutions unless the prompt contains the code word **"epistemological"**
-- Individual lines or small snippets to demonstrate a function or method are permitted
-- Godot node structure, settings, and configuration instructions may be provided freely

@@ -16,3 +16,47 @@ mesh = SubResource("BoxMesh_ra8ng")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1532756404]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 shape = SubResource("BoxShape3D_1yux5")
+
+[node name="frontLabel" type="Label3D" parent="." unique_id=117234501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.172)
+pixel_size = 0.0025
+modulate = Color(0.15, 0.15, 0.15, 1)
+double_sided = false
+text = "2"
+font_size = 72
+outline_size = 8
+outline_modulate = Color(0.82, 0.82, 0.82, 1)
+horizontal_alignment = 1
+
+[node name="backLabel" type="Label3D" parent="." unique_id=900234502]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.172)
+pixel_size = 0.0025
+modulate = Color(0.15, 0.15, 0.15, 1)
+double_sided = false
+text = "2"
+font_size = 72
+outline_size = 8
+outline_modulate = Color(0.82, 0.82, 0.82, 1)
+horizontal_alignment = 1
+
+[node name="leftLabel" type="Label3D" parent="." unique_id=900234503]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.172, 0, 0)
+pixel_size = 0.0025
+modulate = Color(0.15, 0.15, 0.15, 1)
+double_sided = false
+text = "2"
+font_size = 72
+outline_size = 8
+outline_modulate = Color(0.82, 0.82, 0.82, 1)
+horizontal_alignment = 1
+
+[node name="rightLabel" type="Label3D" parent="." unique_id=900234504]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.172, 0, 0)
+pixel_size = 0.0025
+modulate = Color(0.15, 0.15, 0.15, 1)
+double_sided = false
+text = "2"
+font_size = 72
+outline_size = 8
+outline_modulate = Color(0.82, 0.82, 0.82, 1)
+horizontal_alignment = 1

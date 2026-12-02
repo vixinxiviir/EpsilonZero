@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/quarter_progression.gd" id="1_progression"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/misc/basicLighting.tscn" id="3_light"]
+[ext_resource type="PackedScene" path="res://scenes/levels/quarter1/room_01_addition_constrained.tscn" id="4_room01"]
+[ext_resource type="PackedScene" path="res://scenes/levels/quarter1/room_02_addition_free.tscn" id="5_room02"]
+[ext_resource type="PackedScene" path="res://scenes/levels/quarter1/room_03_addition_chain.tscn" id="6_room03"]
+[ext_resource type="PackedScene" path="res://scenes/levels/quarter1/room_04_bridge_transition.tscn" id="7_room04"]
+
+[node name="arithmeticQ1Intro" type="Node3D"]
+script = ExtResource("1_progression")
+roomScenes = [ExtResource("4_room01"), ExtResource("5_room02"), ExtResource("6_room03"), ExtResource("7_room04")]
+startRoomIndex = 3
+
+[node name="roomAnchor" type="Node3D" parent="."]
+
+[node name="player" parent="." groups=["player"] instance=ExtResource("2_player")]
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("3_light")]

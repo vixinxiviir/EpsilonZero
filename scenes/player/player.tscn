@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://86ndt4todtc3" path="res://scripts/player/player_movement.gd" id="1_8afob"]
 [ext_resource type="Script" uid="uid://dxpwg8anjbln6" path="res://scripts/player/player_interaction.gd" id="2_dovo2"]
+[ext_resource type="PackedScene" uid="uid://c8v5r8hw4kr2m" path="res://scenes/ui/interaction_hud.tscn" id="3_j5fyj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shgpb"]
 
@@ -22,3 +23,5 @@ collision_mask = 5
 
 [node name="interactionController" type="Node3D" parent="." unique_id=848805757]
 script = ExtResource("2_dovo2")
+
+[node name="interactionHud" parent="." instance=ExtResource("3_j5fyj")]

@@ -1,54 +1,63 @@
 extends Node3D
 
-# References - set these in inspector or find by group
-@export var puzzlePanelPath: NodePath
-@export var doorPath: NodePath
+signal room_completed
 
-var puzzlePanel = null
-var door = null
+# References - set these in inspector for explicit room wiring
+@export var puzzlePanelPaths: Array[NodePath] = []
+@export var doorPaths: Array[NodePath] = []
+
+var puzzlePanels: Array = []
+var doors: Array = []
+var remainingPanels: Array = []
 
 func _ready():
-	# Set up world geometry collision
 	setup_world_collision()
 	
-	# Connect puzzle to door
-	setup_puzzle_connections()
+	setup_room_connections()
 
 func setup_world_collision():
-	# Your existing collision setup for world geometry
 	for node in get_tree().get_nodes_in_group("world_geometry"):
 		for child in node.find_children("", "StaticBody3D", true, false):
 			child.collision_layer = 1
 			child.collision_mask = 6
 
-func setup_puzzle_connections():
-	# Find puzzle panel
-	if puzzlePanelPath:
-		puzzlePanel = get_node(puzzlePanelPath)
-	else:
-		# Try to find by searching for script type
-		for node in get_tree().get_nodes_in_group("puzzle_panel"):
-			var scriptNode = node.get_node_or_null("PuzzlePanel")  # Assumes script is on child node named this
-			if scriptNode:
-				puzzlePanel = scriptNode
-				break
-	
-	# Find door
-	if doorPath:
-		door = get_node(doorPath)
-	else:
-		door = find_child("doorway*", true, false)  # Find any node starting with "doorway"
-	
-	# Connect them
-	if puzzlePanel and door:
-		puzzlePanel.puzzle_solved.connect(_on_puzzle_solved)
-		print("Connected puzzle to door")
-	else:
-		if not puzzlePanel:
-			push_error("Puzzle panel not found!")
-		if not door:
-			push_error("Door not found!")
+func setup_room_connections():
+	puzzlePanels.clear()
+	doors.clear()
+	remainingPanels.clear()
 
-func _on_puzzle_solved():
-	print("Level manager: Puzzle solved! Opening door...")
-	door.open()
+	for puzzlePanelPath in puzzlePanelPaths:
+		var puzzlePanel = get_node_or_null(puzzlePanelPath)
+		if puzzlePanel == null:
+			push_error("Puzzle panel not found at path: %s" % puzzlePanelPath)
+			continue
+
+		puzzlePanels.append(puzzlePanel)
+		remainingPanels.append(puzzlePanel)
+		if not puzzlePanel.puzzle_solved.is_connected(_on_puzzle_solved):
+			puzzlePanel.puzzle_solved.connect(_on_puzzle_solved)
+
+	for doorPath in doorPaths:
+		var door = get_node_or_null(doorPath)
+		if door == null:
+			push_error("Door not found at path: %s" % doorPath)
+			continue
+
+		doors.append(door)
+
+	if puzzlePanels.is_empty():
+		push_warning("Room has no puzzle panels configured.")
+
+	if doors.is_empty():
+		push_warning("Room has no doors configured.")
+
+func _on_puzzle_solved(panel):
+	remainingPanels.erase(panel)
+	if remainingPanels.is_empty():
+		open_all_doors()
+		room_completed.emit()
+
+func open_all_doors():
+	for door in doors:
+		if door != null and door.has_method("open"):
+			door.open()
